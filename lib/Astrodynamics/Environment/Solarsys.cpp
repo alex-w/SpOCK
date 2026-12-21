@@ -423,9 +423,9 @@ namespace solarsystem
                             M = PI2*modf(M_, &intpart); // [rad]
                             
                             L_ = 0.7859444 + M/PI2 + ( 6892.0*sin(M) + 72.0*sin(2.0*M) )/1296.0e3;
-                            L = PI2*modf(L_, &intpart); // [rad]
+                            L = PI2*modf(L_, &intpart); // [rad]                            
+                            //L = L + 1.3972*DEG2RAD*T;
                             
-                            L = L + 1.3972*DEG2RAD*T;
                             r = 149.619e9 - 2.499e9*cos(M) - 0.021e9*cos(2*M); // [m]
                             
                             Tx_eps = Rot_x(-eps);
@@ -494,9 +494,8 @@ namespace solarsystem
                                  +148*sin(l-lp) - 55*sin(2*F-2*D);
                                  
                             L_ = L_0 + dL/1296.0e3;
-
                             L = PI2*modf(L_, &intpart); // [rad] w.r.t. equinox of J2000
-                            L = L + 1.3972*DEG2RAD*T; // w.r.t. equinox of Mjd_TT
+                            //L = L + 1.3972*DEG2RAD*T; // w.r.t. equinox of Mjd_TT
 
                             // Ecliptic latitude
                             S  = F + (dL + 412*sin(2*F) + 541*sin(lp))/RAD2ARCS;
